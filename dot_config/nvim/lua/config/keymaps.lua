@@ -5,8 +5,6 @@ local map = vim.api.nvim_set_keymap
 map("n", "<C-d>", "<C-d>zz", { noremap = true })
 map("n", "<C-s>", ":w<CR>", { noremap = true })
 map("n", "<C-c>", "<ESC>", { noremap = true })
-map("n", "<S-l>", ":bnext<CR>", { noremap = true })
-map("n", "<S-h>", ":bprevious<CR>", { noremap = true })
 map("n", "<leader>bd", ":bd<CR>", { noremap = true })
 map("n", "=", ":vertical resize +3<CR>", { noremap = true, silent = true })
 map("n", "-", ":vertical resize -3<CR>", { noremap = true, silent = true })
@@ -27,7 +25,7 @@ map("v", ">", ">gv", { noremap = true })
 map("v", "<", "<gv", { noremap = true })
 map("v", "<S-j>", ":m '>+1<CR>gv=gv", { noremap = true, desc = "move selection down" })
 map("v", "<S-k>", ":m '<-2<CR>gv=gv", { noremap = true, desc = "move selection up" })
-map("v", "p", '"_dP', { noremap = true, desc = "paste without yanking" })
+map("x", "p", '"_dP', { noremap = true, desc = "paste without yanking" })
 
 -- https://vi.stackexchange.com/questions/8534/make-cnext-and-cprevious-loop-back-to-the-begining
 vim.keymap.set("n", "<C-n>", function()
