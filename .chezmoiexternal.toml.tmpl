@@ -1,3 +1,9 @@
+[".local/bin/mise"]
+  type = "file"
+  url = "https://mise.jdx.dev/mise-latest-{{ if eq .chezmoi.os "darwin" }}macos{{ else }}{{ .chezmoi.os }}{{ end }}-{{ .chezmoi.arch }}"
+  executable = true
+  refreshPeriod = "168h"
+
 [".antidote"]
   type = "archive"
   url = "https://github.com/mattmc3/antidote/archive/refs/heads/main.tar.gz"
