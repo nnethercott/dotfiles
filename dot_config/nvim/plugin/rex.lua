@@ -20,4 +20,3 @@ elseif vim.env.TMUX ~= nil and vim.env.TMUX ~= '' then
   vim.api.nvim_set_keymap("n", "<C-k>", ":TmuxNavigateUp<cr>", {})
   vim.api.nvim_set_keymap("n", "<C-l>", ":TmuxNavigateRight<cr>", {})
 end
-
