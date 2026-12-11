@@ -1,6 +1,7 @@
 -- Bindings
 rex.bind("alt+s", "session.previous")
 rex.bind("alt+n", "session.new")
+rex.bind("alt+r", "session.rename")
 rex.bind("ctrl+t", "client.tab.new")
 rex.bind("alt+enter", "pane.split.right")
 rex.bind("alt+=", "pane.split.down")

@@ -1,0 +1,9 @@
+initial_source = "Find"
+shorten_home_path = true
+source_order = ["Find", "Agents"]
+
+# Match `sesh list` defaults: open sessions first, then zoxide dirs (deduped)
+[[sources]]
+name = "Find"
+type = "union"
+sources = ["Sessions", "Recent"]
