@@ -4,7 +4,6 @@ vim.pack.add({
   "https://github.com/ovk/endec.nvim",
   "https://github.com/szw/vim-maximizer",
   "https://github.com/serhez/bento.nvim",
-  "https://github.com/stevearc/oil.nvim",
   "https://github.com/RRethy/vim-illuminate",
 })
 
