@@ -21,7 +21,9 @@ local get_base_rev = function()
 end
 
 require("codediff").setup({
-	-- Keymaps in diff view
+  diff = {
+    layout = "side-by-side", -- or "inline"
+  },
 	keymaps = {
 		view = {
 			quit = "q", -- Close diff tab
@@ -41,8 +43,10 @@ require("codediff").setup({
 })
 
 vim.keymap.set("n", "<leader>cd", function()
-	vim.cmd(":CodeDiff " .. get_base_rev())
+	-- vim.cmd(":CodeDiff " .. get_base_rev())
+	vim.cmd(":CodeDiff HEAD~1")
 end, { desc = "Git diff repo @-" })
 vim.keymap.set("n", "<leader>cf", function()
-	vim.cmd(":CodeDiff file " .. get_base_rev())
+	-- vim.cmd(":CodeDiff file " .. get_base_rev())
+	vim.cmd(":CodeDiff file HEAD~1")
 end, { desc = "Git diff file @-" })

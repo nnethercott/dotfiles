@@ -1,2 +1,2 @@
 .config/nvim/*lock.json
-*.log
+**/*.log

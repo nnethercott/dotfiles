@@ -27,7 +27,32 @@ require("snacks").setup({
 	},
 })
 
-vim.keymap.set("n", "<leader>lg", require("snacks").lazygit.open, { desc = "Lazygit symbols toggle" })
+vim.keymap.set("n", "<leader>lg", function()
+	local function git_root(path)
+		local result = vim.system({ "git", "-C", path, "rev-parse", "--show-toplevel" }, { text = true }):wait()
+		return result.code == 0 and vim.uv.fs_realpath(vim.trim(result.stdout)) or nil
+	end
+
+	local cwd = vim.fn.getcwd()
+	local source = git_root(cwd)
+	local handoff = vim.fn.tempname()
+	require("snacks").lazygit.open({
+		cwd = cwd,
+		env = { LAZYGIT_NEW_DIR_FILE = handoff },
+		win = {
+			on_close = function()
+				local ok, lines = pcall(vim.fn.readfile, handoff)
+				vim.fn.delete(handoff)
+				local target = ok and lines[1] and git_root(vim.trim(lines[1]))
+				if target and target ~= source then
+					vim.schedule(function()
+						vim.cmd("tcd " .. vim.fn.fnameescape(target))
+					end)
+				end
+			end,
+		},
+	})
+end, { desc = "Lazygit (follow worktree)" })
 
 -- trouble
 local trouble = require("trouble")

@@ -4,6 +4,8 @@ vim.pack.add({
   "https://github.com/ovk/endec.nvim",
   "https://github.com/szw/vim-maximizer",
   "https://github.com/serhez/bento.nvim",
+  "https://github.com/stevearc/oil.nvim",
+  "https://github.com/RRethy/vim-illuminate",
 })
 
 -- leap
@@ -16,6 +18,7 @@ require("bqf").setup({
   ---@diagnostic disable-next-line: missing-fields
   preview = {
     auto_preview = false,
+    winblend = 0,
   },
 })
 
@@ -67,3 +70,26 @@ bento_api.set_default_action("open")
 vim.keymap.set("n", "<leader>ba", function()
   bento_api.close_all_buffers({ locked = false, current = false })
 end, { desc = "Close other unlocked buffers" })
+
+
+-- multicursor
+local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+vim.keymap.set("n", "<S-l>", function()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Toggle off multicursor" })
+
+-- symbol illuminate
+require('illuminate').configure({
+  providers = {
+    'lsp',
+    'treesitter',
+    -- 'regex',
+  },
+  modes_allowlist = { 'n' },
+  modes_denylist = { 'i', 'v', 'x' },
+  delay = 100,
+})
+vim.keymap.set("n", "<leader>se", "<cmd>IlluminateToggle<CR>", { desc = "Toggle Illuminate" })
+-- vim.api.nvim_set_hl(0, "IlluminatedWordText", { link = "Visual" })
+-- vim.api.nvim_set_hl(0, "IlluminatedWordRead", { link = "Visual" })
+-- vim.api.nvim_set_hl(0, "IlluminatedWordWrite", { link = "Visual" })

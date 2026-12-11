@@ -1,6 +1,13 @@
 -- Prefer Rex when both environment variables are inherited from nested shells.
-if vim.env.REX_SESSION ~= nil and vim.env.REX_SESSION ~= '' then
-  vim.pack.add({ 'https://github.com/baggiponte/rex-navigator.nvim' })
+if vim.env.REX_BLOCK ~= nil and vim.env.REX_BLOCK ~= '' then
+  -- Temporary fork for https://github.com/baggiponte/rex-navigator.nvim/pull/16 (REX_BLOCK support).
+  -- Switch back to 'https://github.com/baggiponte/rex-navigator.nvim' once merged.
+  vim.pack.add({
+    {
+      src = 'https://github.com/RicardoRyn/rex-navigator.nvim',
+      version = 'e49612d5ebaf649fbef82cb3f3b7bc04372af064',
+    },
+  })
   require('rex-navigator').setup({
     mappings = true,
     terminal = true,

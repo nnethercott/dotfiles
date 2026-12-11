@@ -102,18 +102,21 @@ require("black-metal").setup({
   show_eob = true,
   term_colors = true,
   toggle_variant_key = nil,
-  transparent = false,
+  transparent = true,
   code_style = {
-    comments = "none",
-    conditionals = "none",
+    comments = "italic",
+    conditionals = "bold",
     functions = "none",
-    keywords = "none",
+    keywords = "bold",
     keyword_return = "bold",
     variables = "none",
   },
   -- Overrides
   colors = {},
-  highlights = {},
+  highlights = {
+    IncSearch = { bg = "#d79921", fg = "#3d4042", },
+    Visual = { bg = "#3d4042", },
+  },
 })
 
 
@@ -129,5 +132,6 @@ require("themery").setup({
     "bathory-alt",
     "nile-alt",
     "taake-alt",
+    "mayhem-alt",
   },
 })
