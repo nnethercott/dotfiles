@@ -10,7 +10,7 @@ else
 	vim.pack.add({
 		{
 			src = "https://github.com/baggiponte/rex-navigator.nvim",
-			version = "2119c630f3ec59e2bedafc5e34b211869e2c7594",
+			version = "f119e181a27030efda5a167e46fb58de4201ccbe",
 		},
 	})
 	require("rex-navigator").setup({
