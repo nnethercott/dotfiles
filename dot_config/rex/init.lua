@@ -11,7 +11,7 @@ rex.bind("alt+]", "client.tab.next")
 rex.bind("alt+[", "client.tab.previous")
 rex.bind("ctrl+w", "client.close")
 rex.bind("alt+h", "pane.float")
--- rex.bind("alt+f", "session.switch")
+rex.bind("alt+shift+f", "session.switch")
 
 -- https://github.com/baggiponte/rex-navigator.nvim
 local data = os.getenv("XDG_DATA_HOME") or (os.getenv("HOME") .. "/.local/share")
